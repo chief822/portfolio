@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 5%;
+    --foreground: 0 0% 98%;
+    --card: 222 47% 8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 158 100% 50%;
+    --primary-foreground: 222 47% 5%;
+    --secondary: 189 100% 50%;
+    --secondary-foreground: 222 47% 5%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 265 89% 78%;
+    --accent-foreground: 222 47% 5%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 158 100% 50%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--secondary));
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection */
+::selection {
+  background: hsl(var(--primary) / 0.3);
+  color: hsl(var(--foreground));
+}
+
+/* Grid Background Effect */
+.grid-background {
+  background-image: 
+    linear-gradient(to right, rgba(0, 255, 65, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 65, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #00ff41 0%, #00d9ff 50%, #bd93f9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Code Block Styling */
+pre {
+  @apply bg-card border border-border rounded-lg p-4 overflow-x-auto;
+}
+
+code {
+  @apply font-mono text-sm;
+}
+
+/* Terminal Effect */
+.terminal-line::before {
+  content: '> ';
+  color: #00ff41;
+  margin-right: 8px;
+}
+
+/* Glow Effect */
+.glow-effect {
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+}
+
+.glow-effect-cyan {
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+}
+
+/* Card Hover Effect */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 255, 65, 0.2);
+}
+
+/* 1. Set the initial "hidden" state */
+section {
+  opacity: 0;
+  transform: translateY(10px);
+  /* Ensure the browser knows we will animate these properties */
+  will-change: opacity, transform; 
+}
+
+/* 2. When the class is added, the animation takes over */
+section.animate-fade-in {
+  opacity: 1;
+  transform: translateY(0);
+  /* The animation is already defined in your tailwind.config.js */
+}
+
+/* 1. Ensure it's visible immediately */
+#hero {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important; /* This stops the 'fade-in' from running */
+  transition: none !important;
+}
+
+/* 2. Keep the others hidden */
+section:not(#hero) {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* 3. The trigger for non-hero sections */
+section.animate-fade-in:not(#hero) {
+  opacity: 1;
+  transform: translateY(0);
+}
