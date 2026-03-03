@@ -19,10 +19,7 @@ const About = () => {
             {/* Left Column - Bio */}
             <div className="space-y-6">
               <p className="text-lg text-muted-foreground leading-relaxed">
-                I'm a self-taught developer with a passion for solving complex technical problems at the intersection of <span className="text-primary font-semibold">audio signal processing</span> and <span className="text-secondary font-semibold">machine learning</span>.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                My journey into programming started with curiosity about how audio software manipulates sound, which led me down the rabbit hole of DSP algorithms and eventually into the world of deep learning.
+                I'm a web developer with a passion for solving complex technical problems at the intersection of <span className="text-primary font-semibold">audio signal processing</span> and <span className="text-secondary font-semibold">machine learning</span>.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
                 I believe in learning by building. Every project is an opportunity to dive deeper into the mathematics and implementation details that make these technologies work.

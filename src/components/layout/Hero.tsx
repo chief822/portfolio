@@ -22,7 +22,7 @@ const Hero = () => {
 
           {/* Main Heading */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight ">
-            <span className="block mb-2">Self-Taught Developer</span>
+            <span className="block mb-2">Web Developer</span>
             <span className="gradient-text block pb-2">
               Audio DSP & Deep Learning
             </span>

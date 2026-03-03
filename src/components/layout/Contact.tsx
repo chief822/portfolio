@@ -96,15 +96,6 @@ const Contact = () => {
               </Button>
             </div>
           </Card>
-
-          {/* Update Info Note */}
-          <div className="mt-8 p-4 bg-muted/30 border border-border rounded-lg">
-            <p className="text-sm text-muted-foreground text-center font-mono">
-              <span className="text-primary">// </span>
-              Update your contact information in{' '}
-              <code className="text-primary">src/components/layout/Contact.tsx</code>
-            </p>
-          </div>
         </div>
       </div>
     </section>
